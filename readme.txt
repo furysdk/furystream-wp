@@ -2,7 +2,7 @@
 Contributors: furystream
 Tags: video, embed, shortcode, block, streaming
 Requires at least: 5.8
-Tested up to: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: MIT
@@ -38,6 +38,16 @@ No. The first run only notes existing videos, unless you tick "Also import exist
 
 = Is my key shown on the site? =
 No. It is stored on the server and shown masked in settings.
+
+== External services ==
+
+This plugin shows videos hosted on FuryStream (https://furystream.com), so it talks to that service.
+
+* Embedded videos: the visitor's browser loads the FuryStream player (an iframe, or the player script) from furystream.com when a page with a video is opened. The visitor's IP address and the page address are sent to FuryStream, as with any embedded video.
+* Optional API: only if you enter an API key, the plugin's admin pages and the optional auto-post job send that key and the requests for your video list, stats and balance to api.furystream.com. No visitor data is sent.
+
+Terms of Service: https://furystream.com/terms
+Privacy Policy: https://furystream.com/privacy
 
 == Changelog ==
 

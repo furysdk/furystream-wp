@@ -48,7 +48,7 @@ check( 'iframe ratio injection', strpos( furystream_iframe_html( 'abcdef123456',
 check(
 	'tag exact',
 	furystream_tag_html( 'aB3dE5gH7jK9' ),
-	'<script src="https://furystream.com/player/embed.js" async></script><fury-player file="aB3dE5gH7jK9"></fury-player>'
+	'<fury-player file="aB3dE5gH7jK9"></fury-player>'
 );
 check( 'tag invalid', furystream_tag_html( '<b>' ), '' );
 check( 'mode tag', furystream_embed_html( 'abcdef123456', 'tag' ), furystream_tag_html( 'abcdef123456' ) );

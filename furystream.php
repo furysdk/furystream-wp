@@ -7,7 +7,7 @@
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Anežka Křenková
- * Author URI:        mailto:support@furystream.com
+ * Author URI:        https://furystream.com
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
  * Text Domain:       furystream
@@ -30,7 +30,6 @@ require_once FURYSTREAM_DIR . 'includes/shortcode.php';
 require_once FURYSTREAM_DIR . 'includes/block.php';
 require_once FURYSTREAM_DIR . 'includes/autopost.php';
 require_once FURYSTREAM_DIR . 'includes/widget.php';
-require_once FURYSTREAM_DIR . 'includes/updater.php';
 require_once FURYSTREAM_DIR . 'includes/admin.php';
 
 register_activation_hook( __FILE__, 'furystream_activate' );

@@ -84,7 +84,19 @@ function furystream_tag_html( $id ) {
 	if ( ! furystream_is_valid_id( $id ) ) {
 		return '';
 	}
-	return '<script src="' . furystream_h( FURYSTREAM_EMBED_BASE . '/player/embed.js' ) . '" async></script><fury-player file="' . furystream_h( $id ) . '"></fury-player>';
+	if ( function_exists( 'wp_enqueue_script' ) ) {
+		wp_enqueue_script(
+			'furystream-embed',
+			FURYSTREAM_EMBED_BASE . '/player/embed.js',
+			array(),
+			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external script, versioned by its host.
+			array(
+				'strategy'  => 'async',
+				'in_footer' => true,
+			)
+		);
+	}
+	return '<fury-player file="' . furystream_h( $id ) . '"></fury-player>';
 }
 
 /**
@@ -183,7 +195,7 @@ function furystream_problem_message( $body, $code ) {
 		}
 	}
 	$text = $parts ? implode( ': ', $parts ) : 'HTTP ' . (int) $code;
-	$text = trim( preg_replace( '/\s+/', ' ', strip_tags( $text ) ) );
+	$text = trim( preg_replace( '/\s+/', ' ', ( function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $text ) : preg_replace( '/<[^>]*>/', '', $text ) ) ) );
 	return function_exists( 'mb_substr' ) ? mb_substr( $text, 0, 200 ) : substr( $text, 0, 200 );
 }
 
