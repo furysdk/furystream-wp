@@ -1,0 +1,7 @@
+{thumbnail}
+
+{embed}
+
+<p>{description}</p>
+
+<p><em>{title}</em></p>

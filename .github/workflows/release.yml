@@ -1,0 +1,31 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+      - name: Lint
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Tests
+        run: php tests/run.php
+      - name: Check tag matches plugin version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "^ \* Version: *$v\$" furystream.php || { echo "Tag $GITHUB_REF_NAME does not match plugin header"; exit 1; }
+      - name: Build zip
+        run: |
+          mkdir -p dist/furystream
+          cp -r furystream.php uninstall.php readme.txt README.md LICENSE CHANGELOG.md includes assets examples dist/furystream/
+          cd dist && zip -r furystream.zip furystream
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/furystream.zip

@@ -1,0 +1,11 @@
+Here is our new trailer:
+
+[fs:aB3dE5gH7jK9]
+
+The same video, full form, half width and 4:3:
+
+[fs id="aB3dE5gH7jK9" width="50%" ratio="4/3"]
+
+Using the script tag player instead of the iframe:
+
+[fs id="aB3dE5gH7jK9" mode="tag"]
