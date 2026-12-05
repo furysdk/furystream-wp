@@ -70,7 +70,7 @@ function furystream_iframe_html( $id, $width = '100%', $ratio = '16/9' ) {
 		return '';
 	}
 	$src   = FURYSTREAM_EMBED_BASE . '/embed/player?file=' . rawurlencode( $id );
-	$style = 'border:0;width:' . furystream_clean_width( $width ) . ';aspect-ratio:' . furystream_clean_ratio( $ratio );
+	$style = 'border:0;width:' . furystream_clean_width( $width ) . ';aspect-ratio:' . furystream_clean_ratio( $ratio ) . ';' . FURYSTREAM_IFRAME_FILL;
 	return '<iframe src="' . furystream_h( $src ) . '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="origin" style="' . furystream_h( $style ) . '"></iframe>';
 }
 

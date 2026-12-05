@@ -37,7 +37,7 @@ check( 'id empty', furystream_is_valid_id( '' ), false );
 check(
 	'iframe exact',
 	furystream_iframe_html( 'aB3dE5gH7jK9' ),
-	'<iframe src="https://furystream.com/embed/player?file=aB3dE5gH7jK9" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="origin" style="border:0;width:100%;aspect-ratio:16/9"></iframe>'
+	'<iframe src="https://furystream.com/embed/player?file=aB3dE5gH7jK9" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="origin" style="border:0;width:100%;aspect-ratio:16/9;display:block;max-width:100%;background:#000 url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2050%2050%27%3E%3Ccircle%20cx=%2725%27%20cy=%2725%27%20r=%2720%27%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-opacity=%27.25%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M25%205a20%2020%200%200%201%2020%2020%27%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%274%27%20stroke-linecap=%27round%27%3E%3CanimateTransform%20attributeName=%27transform%27%20type=%27rotate%27%20from=%270%2025%2025%27%20to=%27360%2025%2025%27%20dur=%27.8s%27%20repeatCount=%27indefinite%27/%3E%3C/path%3E%3C/svg%3E) center/44px no-repeat"></iframe>'
 );
 check( 'iframe invalid id empty', furystream_iframe_html( 'x"onload=1' ), '' );
 check( 'iframe width px', strpos( furystream_iframe_html( 'abcdef123456', '640' ), 'width:640px;' ) !== false, true );

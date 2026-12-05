@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 1.0.1
 
 - Shortcodes `[fs id="..."]` and `[fs:FILEID]`, iframe or script tag mode.
 - Block `furystream/video` with a video picker when an API key is set.

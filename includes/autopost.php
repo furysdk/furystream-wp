@@ -173,7 +173,6 @@ function furystream_post_exists( $id ) {
 			'meta_value'       => $id, // phpcs:ignore WordPress.DB.SlowDBQuery
 			'numberposts'      => 1,
 			'fields'           => 'ids',
-			'suppress_filters' => true,
 		)
 	);
 	return ! empty( $found );

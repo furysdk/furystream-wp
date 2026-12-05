@@ -3,7 +3,7 @@
  * Plugin Name:       FuryStream
  * Plugin URI:        https://github.com/furysdk/furystream-wp
  * Description:       Embed FuryStream videos with a shortcode or block, and optionally auto-post new videos and see your stats. No API key needed for embedding.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Anežka Křenková
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FURYSTREAM_VERSION', '1.0.0' );
+define( 'FURYSTREAM_VERSION', '1.0.1' );
 define( 'FURYSTREAM_FILE', __FILE__ );
 define( 'FURYSTREAM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FURYSTREAM_URL', plugin_dir_url( __FILE__ ) );
